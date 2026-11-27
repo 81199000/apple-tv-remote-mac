@@ -2,7 +2,7 @@
 
 set -o pipefail
 
-PACKETLOGGER="/Users/zhanghongsheng/Applications/Developer Tools/PacketLogger.app/Contents/Resources/packetlogger"
+PACKETLOGGER="${PACKETLOGGER:-$HOME/Applications/Developer Tools/PacketLogger.app/Contents/Resources/packetlogger}"
 OUTPUT="/tmp/remotastic-hci-live.txt"
 
 echo "正在启动 Apple 蓝牙实时抓包……"

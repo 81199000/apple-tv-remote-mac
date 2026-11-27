@@ -91,9 +91,8 @@ chmod +x "${APP_BUNDLE}/Contents/MacOS/$APP_NAME"
 # and Input Monitoring permissions are tied to the app's designated code
 # requirement; ad-hoc signing ties that identity to a changing binary hash and
 # causes macOS to ask again after every rebuild.
-PREFERRED_SIGN_IDENTITY="Apple Development: Created via API (7KA2GLZ966)"
-SIGN_IDENTITY="${REMOTASTIC_SIGN_IDENTITY:-$PREFERRED_SIGN_IDENTITY}"
-if ! security find-identity -v -p codesigning 2>/dev/null | grep -Fq "\"$SIGN_IDENTITY\""; then
+SIGN_IDENTITY="${REMOTASTIC_SIGN_IDENTITY:-}"
+if [ -z "$SIGN_IDENTITY" ] || ! security find-identity -v -p codesigning 2>/dev/null | grep -Fq "\"$SIGN_IDENTITY\""; then
     SIGN_IDENTITY=$(security find-identity -v -p codesigning 2>/dev/null \
         | awk -F '"' '/Apple Development:/ { print $2; exit }')
 fi

@@ -1,11 +1,11 @@
 #!/bin/zsh
 set -euo pipefail
 
-PACKETLOGGER="/Users/zhanghongsheng/Applications/Developer Tools/PacketLogger.app/Contents/Resources/packetlogger"
-DECODER_ZIP="/Users/zhanghongsheng/Projects/SiriRemoteVoiceDecoder/Release/SiriRemoteVoiceDecoder.zip"
+PACKETLOGGER="${PACKETLOGGER:-$HOME/Applications/Developer Tools/PacketLogger.app/Contents/Resources/packetlogger}"
+DECODER_ZIP="${DECODER_ZIP:-$HOME/Projects/SiriRemoteVoiceDecoder/Release/SiriRemoteVoiceDecoder.zip}"
 OUTROOT="$HOME/Desktop/SiriRemoteVoiceProbe-$(date +%Y%m%d-%H%M%S)"
-FIRST_ADDR="78:9F:70:74:38:01"      # DN9QD1WEGQQT / ProductID 0x0266 / first-gen candidate
-SECOND_ADDR="60:BE:C4:30:A1:A2"     # DJ7G72MD17FC / ProductID 0x0314 / second-gen BLE candidate
+FIRST_ADDR="${FIRST_ADDR:?设置一代遥控器蓝牙地址 FIRST_ADDR}"      # ProductID 0x0266 / first-gen candidate
+SECOND_ADDR="${SECOND_ADDR:?设置二代遥控器蓝牙地址 SECOND_ADDR}"     # ProductID 0x0314 / second-gen BLE candidate
 
 mkdir -p "$OUTROOT/first-gen-0266" "$OUTROOT/second-gen-0314"
 unzip -o "$DECODER_ZIP" -d "$OUTROOT/decoder" >/dev/null
@@ -14,8 +14,8 @@ chmod +x "$OUTROOT/decoder/SiriRemoteVoiceDecoder" || true
 echo "Apple TV Remote 麦克风双路抓包探针"
 echo "输出目录: $OUTROOT"
 echo ""
-echo "候选 1: 一代 DN9QD1WEGQQT  $FIRST_ADDR  ProductID 0x0266"
-echo "候选 2: 二代 DJ7G72MD17FC  $SECOND_ADDR ProductID 0x0314"
+echo "候选 1: 一代 $FIRST_ADDR  ProductID 0x0266"
+echo "候选 2: 二代 $SECOND_ADDR ProductID 0x0314"
 echo ""
 echo "启动后请分别长按两个遥控器的麦克风/Siri 键说话 3-5 秒。"
 echo "结束按 Ctrl-C。成功时对应目录会出现 frames.txt / decoded.wav。"
