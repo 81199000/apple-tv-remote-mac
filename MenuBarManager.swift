@@ -651,4 +651,3 @@ class MenuBarManager {
         NSApp.terminate(nil)
     }
 }
-
