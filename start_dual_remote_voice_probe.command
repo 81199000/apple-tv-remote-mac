@@ -47,4 +47,3 @@ sudo "$PACKETLOGGER" convert -s -f nhdr \
   | tee "$RAW" \
   | tee >(cd "$OUTROOT/first-gen-0266" && "$OUTROOT/decoder/SiriRemoteVoiceDecoder" "$FIRST_ADDR" > decoder.log 2>&1) \
   | (cd "$OUTROOT/second-gen-0314" && "$OUTROOT/decoder/SiriRemoteVoiceDecoder" "$SECOND_ADDR" > decoder.log 2>&1)
-
