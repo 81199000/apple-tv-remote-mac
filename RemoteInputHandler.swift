@@ -431,4 +431,3 @@ private func inputReportCallback(
         .takeUnretainedValue()
         .handleInputReport(reportID: reportID, report: report, length: reportLength)
 }
-
