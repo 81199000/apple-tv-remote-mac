@@ -189,3 +189,4 @@ class CursorController {
         keyUpEvent.post(tap: .cghidEventTap)
     }
 }
+

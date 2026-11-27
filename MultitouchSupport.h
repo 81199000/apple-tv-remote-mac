@@ -99,3 +99,4 @@ void MTRegisterContactFrameCallbackWithRefcon(MTDeviceRef device, MTFrameCallbac
 void MTUnregisterContactFrameCallback(MTDeviceRef device, MTFrameCallbackRefconFunction callback);
 
 #endif /* MultitouchSupport_h */
+

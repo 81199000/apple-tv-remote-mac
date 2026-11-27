@@ -151,3 +151,4 @@ private func audioInputReportCallback(
 let arguments = Array(CommandLine.arguments.dropFirst())
 let requestedDuration = arguments.compactMap(TimeInterval.init).first ?? 90
 RemoteAudioProbe().run(for: max(10, requestedDuration))
+

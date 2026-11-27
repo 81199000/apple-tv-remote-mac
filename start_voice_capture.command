@@ -48,3 +48,4 @@ echo ""
 echo "抓包已结束，退出状态：$status"
 echo "可以关闭此窗口。"
 read -k 1
+

@@ -114,3 +114,4 @@ echo "  2. Or run: open $APP_BUNDLE"
 echo ""
 echo "Note: You'll need to grant Accessibility permissions in:"
 echo "  System Settings → Privacy & Security → Accessibility"
+
