@@ -179,4 +179,3 @@ private func deviceRemovedCallback(context: UnsafeMutableRawPointer?, result: IO
     let detector = Unmanaged<RemoteDetector>.fromOpaque(context).takeUnretainedValue()
     detector.handleDeviceRemoved(device)
 }
-
