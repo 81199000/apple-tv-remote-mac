@@ -43,4 +43,3 @@ guard let deviceValue = manager.perform(NSSelectorFromString("deviceFromAddressS
 let command = start ? "startVoiceCommand:" : "endVoiceCommand:"
 _ = manager.perform(NSSelectorFromString(command), with: device)
 print("sent \(command)")
-
