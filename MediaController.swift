@@ -58,4 +58,3 @@ class MediaController {
         keyUp?.cgEvent?.post(tap: sessionTap)
     }
 }
-
