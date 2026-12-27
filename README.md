@@ -2,7 +2,7 @@
 
 ![许可证](https://img.shields.io/badge/许可证-MIT-yellow.svg)
 
-![遥控器助手图标](Remotastic.iconset/icon_512x512.png)
+<img src="Remotastic.iconset/icon_512x512.png" width="128" alt="遥控器助手图标">
 
 这是一个 macOS 菜单栏应用，可以把第一代 Apple TV Siri Remote（型号 A1513）变成无线触控板、鼠标和键盘遥控器，用遥控器控制 Mac 电脑。
 
@@ -28,8 +28,8 @@
 
 ```bash
 xcode-select --install
-git clone https://github.com/lauschue/Remotastic.git
-cd Remotastic
+git clone https://github.com/81199000/apple-tv-remote-mac.git
+cd apple-tv-remote-mac
 ./build.sh
 ./create_app_bundle.sh
 open "遥控器助手.app"
@@ -58,6 +58,8 @@ open "遥控器助手.app"
 - 遥控器长时间没有操作时可能断开，按任意遥控器按键即可触发重连。
 - 语音麦克风数据受第一代遥控器蓝牙协议限制，当前版本不承诺语音输入功能。
 
-## 许可证
+## 上游与许可证
+
+基于 [lauschue/Remotastic](https://github.com/lauschue/Remotastic)（MIT）修改。
 
 本项目使用 MIT 许可证，详见 [LICENSE](LICENSE)。
